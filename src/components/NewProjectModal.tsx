@@ -70,7 +70,7 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
 
         <div>
           <span className="mb-1.5 block text-xs font-medium text-content-secondary">Template</span>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {options.map((tpl) => {
               const Icon = ICONS[tpl.icon] ?? FilePlus2;
               const active = selected === tpl.key;
@@ -80,15 +80,15 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
                   type="button"
                   onClick={() => setSelected(tpl.key)}
                   className={cn(
-                    'focus-ring group flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition-all',
+                    'focus-ring group flex flex-col items-start gap-2 rounded-md border p-3 text-left transition-colors duration-150',
                     active
-                      ? 'border-brand bg-brand-subtle/40 ring-1 ring-brand'
-                      : 'border-border bg-bg-elevated hover:border-border-strong hover:bg-bg-hover',
+                      ? 'border-brand/60 bg-brand-subtle/30 ring-1 ring-brand/60'
+                      : 'border-border bg-bg-surface hover:border-border-strong hover:bg-bg-hover',
                   )}
                 >
                   <span
                     className={cn(
-                      'flex h-9 w-9 items-center justify-center rounded-lg',
+                      'flex h-9 w-9 items-center justify-center rounded-md',
                       active ? 'bg-brand text-white' : 'bg-bg-inset text-content-secondary',
                     )}
                   >

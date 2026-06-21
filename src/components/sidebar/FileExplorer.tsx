@@ -140,7 +140,7 @@ export function FileExplorer() {
   const isEmpty = roots.length === 0 && !creating;
 
   return (
-    <div className="flex h-full flex-col bg-bg-elevated">
+    <div className="flex h-full flex-col bg-bg-surface">
       {/* Header */}
       <div className="flex h-9 shrink-0 items-center justify-between border-b border-border px-3">
         <span className="text-2xs font-semibold uppercase tracking-wider text-content-secondary">
@@ -328,33 +328,37 @@ function TreeRow({
         }}
         onClick={() => (isFolder ? onToggle() : onOpen())}
         onContextMenu={onContextMenu}
-        style={{ paddingLeft: depth * 12 + 6 }}
+        style={{ paddingLeft: depth * 12 + 8 }}
         className={cn(
-          'group flex h-[26px] cursor-pointer select-none items-center gap-1 pr-2 text-[13px] transition-colors',
+          'group relative flex h-7 cursor-pointer select-none items-center gap-1.5 pr-2 text-xs transition-colors duration-150',
           isActive
-            ? 'bg-brand-subtle/60 text-content-primary'
+            ? 'bg-bg-active text-content-primary'
             : 'text-content-secondary hover:bg-bg-hover',
-          isDropTarget && 'bg-brand-subtle ring-1 ring-inset ring-brand/50',
+          isDropTarget && 'bg-brand-subtle/40 ring-1 ring-inset ring-brand/50',
         )}
       >
+        {isActive && <span className="absolute inset-y-0 left-0 w-0.5 bg-brand" />}
         {isFolder ? (
           <ChevronRight
-            size={14}
-            className={cn('shrink-0 text-content-muted transition-transform', isExpanded && 'rotate-90')}
+            size={13}
+            className={cn(
+              'shrink-0 text-content-muted transition-transform duration-150',
+              isExpanded && 'rotate-90',
+            )}
           />
         ) : (
-          <span className="w-[14px] shrink-0" />
+          <span className="w-[13px] shrink-0" />
         )}
         {isFolder ? (
           isExpanded ? (
-            <FolderOpen size={15} className="shrink-0 text-brand" />
+            <FolderOpen size={15} className="shrink-0 text-content-secondary" />
           ) : (
             <Folder size={15} className="shrink-0 text-content-muted" />
           )
         ) : (
           <FileIcon filename={node.name} />
         )}
-        <span className={cn('truncate', isActive && 'font-medium')}>{node.name}</span>
+        <span className="truncate">{node.name}</span>
       </div>
       {children}
     </>

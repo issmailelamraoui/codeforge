@@ -24,7 +24,7 @@ export function EditorTabs() {
   if (openFileIds.length === 0) return null;
 
   return (
-    <div className="flex h-9 shrink-0 items-stretch overflow-x-auto border-b border-border bg-bg-elevated no-scrollbar">
+    <div className="flex h-9 shrink-0 items-stretch overflow-x-auto border-b border-border bg-bg-surface no-scrollbar">
       {openFileIds.map((id) => {
         const file = files[id];
         if (!file) return null;
@@ -48,13 +48,13 @@ export function EditorTabs() {
               setMenu({ x: e.clientX, y: e.clientY, fileId: id });
             }}
             className={cn(
-              'group relative flex max-w-[200px] cursor-pointer items-center gap-2 border-r border-border px-3 text-[13px] transition-colors',
+              'group relative flex max-w-[200px] cursor-pointer items-center gap-2 border-r border-border px-3 text-[13px] transition-colors duration-150',
               active
-                ? 'bg-bg-surface text-content-primary'
-                : 'bg-bg-elevated text-content-secondary hover:bg-bg-hover',
+                ? 'bg-bg-base text-content-primary'
+                : 'bg-bg-surface text-content-muted hover:bg-bg-hover hover:text-content-secondary',
             )}
           >
-            {active && <span className="absolute inset-x-0 top-0 h-0.5 bg-brand" />}
+            {active && <span className="absolute inset-x-0 top-0 h-px bg-brand" />}
             <FileIcon filename={file.name} size={14} />
             <span className="truncate">{file.name}</span>
             <button
@@ -64,7 +64,7 @@ export function EditorTabs() {
                 closeFile(id);
               }}
               className={cn(
-                'flex h-4 w-4 shrink-0 items-center justify-center rounded transition-all hover:bg-bg-active',
+                'flex h-4 w-4 shrink-0 items-center justify-center rounded transition-opacity duration-150 hover:bg-bg-active',
                 active ? 'opacity-70 hover:opacity-100' : 'opacity-0 group-hover:opacity-70',
               )}
             >

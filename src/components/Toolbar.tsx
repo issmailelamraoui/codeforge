@@ -60,7 +60,7 @@ export function Toolbar() {
   };
 
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-border bg-bg-elevated px-2 sm:px-3">
+    <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-border bg-bg-surface px-2 sm:px-3">
       {/* Left cluster */}
       <div className="flex min-w-0 items-center gap-1.5">
         <IconButton
@@ -93,14 +93,14 @@ export function Toolbar() {
       {/* Right cluster */}
       <div className="flex items-center gap-1.5">
         {langMeta && (
-          <span className="hidden items-center gap-1.5 rounded-md border border-border bg-bg-inset px-2 py-1 text-2xs font-medium text-content-secondary md:flex">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: langMeta.color }} />
+          <span className="hidden items-center gap-1.5 rounded border border-border bg-bg-inset px-2 py-1 text-2xs font-medium text-content-secondary md:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-content-muted" />
             {langMeta.label}
           </span>
         )}
 
         <Button
-          variant="success"
+          variant="primary"
           size="sm"
           onClick={handleRun}
           disabled={!runnable || running}

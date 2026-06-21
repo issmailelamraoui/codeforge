@@ -42,7 +42,7 @@ export function PreviewPane() {
   return (
     <div className="flex h-full flex-col bg-bg-base">
       {/* Device / actions toolbar */}
-      <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-border bg-bg-elevated px-2">
+      <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-border bg-bg-surface px-2">
         <div className="flex items-center gap-0.5 rounded-md bg-bg-inset p-0.5">
           {(Object.keys(DEVICE_SIZES) as DeviceMode[]).map((mode) => {
             const Icon = DEVICE_ICONS[mode];

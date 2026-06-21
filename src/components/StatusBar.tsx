@@ -15,7 +15,7 @@ export function StatusBar() {
   const path = activeFile ? getPath(files, activeFile.id) : null;
 
   return (
-    <footer className="flex h-6 shrink-0 items-center justify-between border-t border-border bg-bg-elevated px-3 text-2xs text-content-muted">
+    <footer className="flex h-6 shrink-0 items-center justify-between border-t border-border bg-bg-surface px-3 text-2xs text-content-muted">
       <div className="flex items-center gap-3">
         <span className="flex items-center gap-1.5">
           {running ? (
@@ -42,7 +42,7 @@ export function StatusBar() {
         <span className="hidden sm:inline">UTF-8</span>
         {meta && (
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: meta.color }} />
+            <span className="h-1.5 w-1.5 rounded-full bg-content-muted" />
             {meta.label}
           </span>
         )}

@@ -49,7 +49,7 @@ export function MobileLayout() {
         </Pane>
       </div>
 
-      <nav className="flex h-14 shrink-0 items-stretch border-t border-border bg-bg-elevated">
+      <nav className="flex h-14 shrink-0 items-stretch border-t border-border bg-bg-surface">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}

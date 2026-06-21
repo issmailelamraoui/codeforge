@@ -11,7 +11,7 @@ const STREAM_STYLES: Record<TerminalStream, string> = {
   warn: 'text-accent-yellow',
   log: 'text-content-secondary',
   info: 'text-brand',
-  system: 'text-accent-purple',
+  system: 'text-brand',
   status: '',
 };
 
@@ -34,7 +34,7 @@ export function ConsolePanel() {
   return (
     <div className="flex h-full flex-col bg-bg-inset">
       {/* Header */}
-      <div className="flex h-9 shrink-0 items-center justify-between border-b border-border bg-bg-elevated px-2.5">
+      <div className="flex h-9 shrink-0 items-center justify-between border-b border-border bg-bg-surface px-2">
         <div className="flex items-center gap-2 text-content-secondary">
           <Terminal size={14} />
           <span className="text-2xs font-semibold uppercase tracking-wider">Console</span>
@@ -59,7 +59,7 @@ export function ConsolePanel() {
 
       {/* stdin input */}
       {showStdin && (
-        <div className="shrink-0 border-b border-border bg-bg-base px-2.5 py-2">
+        <div className="shrink-0 border-b border-border bg-bg-surface px-3 py-2">
           <label className="mb-1 block text-2xs font-medium text-content-muted">
             Standard input (passed to the program)
           </label>
@@ -84,7 +84,7 @@ export function ConsolePanel() {
               <StatusLine key={entry.id} text={entry.text} />
             ) : (
               <div key={entry.id} className="flex gap-2">
-                {entry.stream === 'system' && <ChevronRight size={13} className="mt-0.5 shrink-0 text-accent-purple" />}
+                {entry.stream === 'system' && <ChevronRight size={13} className="mt-0.5 shrink-0 text-brand" />}
                 <pre
                   className={cn('whitespace-pre-wrap break-words', STREAM_STYLES[entry.stream])}
                 >

@@ -32,13 +32,10 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       role="dialog"
       aria-modal="true"
     >
-      <div
-        className="absolute inset-0 animate-fade-in bg-black/60 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="absolute inset-0 animate-fade-in bg-black/70" onClick={onClose} />
       <div
         className={cn(
-          'relative z-10 w-full animate-scale-in rounded-xl border border-border bg-bg-surface shadow-panel',
+          'relative z-10 w-full animate-scale-in rounded-lg border border-border-strong bg-bg-elevated shadow-panel',
           SIZES[size],
         )}
       >

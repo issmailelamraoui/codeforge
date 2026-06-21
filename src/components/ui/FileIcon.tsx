@@ -1,5 +1,5 @@
 import { FileCode2, FileJson, FileText, FileType, Hash, Globe } from 'lucide-react';
-import { detectLanguage, getLanguageMeta } from '@/constants/languages';
+import { detectLanguage } from '@/constants/languages';
 import type { LanguageId } from '@/types';
 
 const ICON_FOR: Partial<Record<LanguageId, typeof FileCode2>> = {
@@ -11,10 +11,12 @@ const ICON_FOR: Partial<Record<LanguageId, typeof FileCode2>> = {
   css: FileType,
 };
 
-/** A language-colored glyph for a given filename. */
+/**
+ * A monochrome glyph for a filename. The icon *shape* encodes the language
+ * while the color inherits the surrounding text tier (`currentColor`), keeping
+ * the tree high-density and free of decorative color.
+ */
 export function FileIcon({ filename, size = 15 }: { filename: string; size?: number }) {
-  const lang = detectLanguage(filename);
-  const meta = getLanguageMeta(filename);
-  const Icon = ICON_FOR[lang] ?? FileCode2;
-  return <Icon size={size} style={{ color: meta.color }} className="shrink-0" />;
+  const Icon = ICON_FOR[detectLanguage(filename)] ?? FileCode2;
+  return <Icon size={size} className="shrink-0 opacity-90" />;
 }

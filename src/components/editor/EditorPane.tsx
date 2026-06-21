@@ -10,7 +10,7 @@ export function EditorPane() {
   const save = useEditorStore((s) => s.save);
 
   return (
-    <div className="flex h-full flex-col bg-bg-surface">
+    <div className="flex h-full flex-col bg-bg-base">
       <EditorTabs />
       <div className="relative min-h-0 flex-1">
         {activeFile ? (
@@ -41,7 +41,7 @@ function EmptyEditor() {
           Select a file from the explorer, or create a new one to start coding.
         </p>
       </div>
-      <div className="flex items-center gap-1.5 rounded-md border border-border bg-bg-elevated px-2.5 py-1.5 text-2xs text-content-muted">
+      <div className="flex items-center gap-1.5 rounded-md border border-border bg-bg-elevated px-2 py-1 text-2xs text-content-muted">
         <FilePlus size={13} />
         Use the <span className="font-medium text-content-secondary">＋</span> buttons in the Explorer
       </div>
